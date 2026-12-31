@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Secrets 🎀</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;text-align:center;
+ font-family:Georgia,serif;color:#593b53;
+ background:linear-gradient(145deg,#f9dce9,#e8dafa,#f8e9df);
+ padding:35px 18px;
+}
+h1{font-size:30px;margin:20px 0 8px}
+.sub{font-style:italic}
+.card{
+ background:#fff9f2;padding:15px;margin:30px auto;
+ max-width:290px;box-shadow:0 10px 30px #9b718044;
+ transform:rotate(-3deg);border:7px solid white;
+}
+.photo{
+ height:190px;background:linear-gradient(135deg,#e8b8d0,#c5b4e8);
+ display:grid;place-items:center;font-size:55px;
+}
+.caption{padding:15px 5px 5px;font-style:italic}
+button{
+ border:0;border-radius:30px;padding:13px 22px;
+ background:#a66b91;color:white;font-size:15px;
+ margin:12px;cursor:pointer;
+}
+.hidden{display:none}
+.reveal{
+ background:#fff9f2;padding:22px;border-radius:15px;
+ max-width:310px;margin:20px auto;
+ box-shadow:0 8px 25px #9b718044;
+ animation:appear .8s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.star{font-size:45px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>A Little Magic for 2027 🎀</h1>
+<p class="sub">Some surprises are hidden in little moments...</p>
+
+<div class="card">
+ <div class="photo">📸</div>
+ <div class="caption">A little memory, a little smile ✨</div>
+</div>
+
+<button onclick="showSecret()">Open Secret Polaroid 💌</button>
+<div id="secret" class="reveal hidden">
+ <h3>One little secret...</h3>
+ <p>Some ordinary moments become special just because of the person in them. 🌷</p>
+</div>
+
+<h2>Make a wish...</h2>
+<div class="star" onclick="showWish()">⭐</div>
+<p>Tap the star at 11:11 ✨</p>
+<div id="wish" class="reveal hidden">
+ <h3>11:11 🎀</h3>
+ <p>May 2027 bring us new memories, endless smiles and beautiful beginnings!</p>
+</div>
+
+<script>
+function showSecret(){
+ document.getElementById('secret').classList.remove('hidden');
+}
+function showWish(){
+ document.getElementById('wish').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
