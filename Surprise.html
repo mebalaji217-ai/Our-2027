@@ -1,78 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Little Secrets 🎀</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Secret 🎀</title>
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;text-align:center;
- font-family:Georgia,serif;color:#593b53;
- background:linear-gradient(145deg,#f9dce9,#e8dafa,#f8e9df);
- padding:35px 18px;
+ font-family:Georgia,serif;color:#65445d;
+ background:linear-gradient(145deg,#fce0eb,#e9dcfa,#fff0e5);
+ overflow-x:hidden;padding:30px 16px 60px;
 }
-h1{font-size:30px;margin:20px 0 8px}
-.sub{font-style:italic}
+h1{font-size:30px;margin-top:35px}
+p{line-height:1.7}
+.sub{font-style:italic;color:#96718e}
 .card{
- background:#fff9f2;padding:15px;margin:30px auto;
- max-width:290px;box-shadow:0 10px 30px #9b718044;
- transform:rotate(-3deg);border:7px solid white;
+ background:#fffdf8;padding:13px;width:min(280px,90%);
+ margin:35px auto 22px;transform:rotate(-4deg);
+ box-shadow:0 12px 30px #805b7530;
+ border:6px solid white;animation:float 4s infinite ease-in-out;
 }
 .photo{
- height:190px;background:linear-gradient(135deg,#e8b8d0,#c5b4e8);
- display:grid;place-items:center;font-size:55px;
+ height:210px;display:grid;place-items:center;
+ font-size:65px;
+ background:linear-gradient(140deg,#edc5d9,#c9b8e9);
 }
-.caption{padding:15px 5px 5px;font-style:italic}
+.caption{padding:15px 4px 5px;font-style:italic}
 button{
- border:0;border-radius:30px;padding:13px 22px;
+ border:0;border-radius:30px;padding:13px 23px;
  background:#a66b91;color:white;font-size:15px;
- margin:12px;cursor:pointer;
+ margin:12px;box-shadow:0 5px 15px #a66b9140;
+}
+button:active{transform:scale(.96)}
+.box{
+ max-width:330px;margin:20px auto;padding:23px;
+ border:1px solid #e9cadd;border-radius:18px;
+ background:#fffaf7eF;box-shadow:0 10px 25px #8d678522;
+ animation:appear .7s ease;
 }
 .hidden{display:none}
-.reveal{
- background:#fff9f2;padding:22px;border-radius:15px;
- max-width:310px;margin:20px auto;
- box-shadow:0 8px 25px #9b718044;
- animation:appear .8s ease;
+.star{font-size:58px;display:inline-block;cursor:pointer;
+ animation:glow 2s infinite}
+footer{margin-top:55px;font-style:italic;font-size:13px}
+.spark{
+ position:fixed;pointer-events:none;
+ animation:rise 3s linear forwards;z-index:5;
 }
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-.star{font-size:45px;cursor:pointer}
+@keyframes float{50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}
+to{opacity:1;transform:translateY(0)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 13px #d99bc5)}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(180deg);opacity:0}}
 </style>
 </head>
 <body>
-<h1>A Little Magic for 2027 🎀</h1>
-<p class="sub">Some surprises are hidden in little moments...</p>
+
+<div style="font-size:24px">✧･ﾟ: *✧･ﾟ:* 🎀</div>
+<h1>A Little Secret of Us</h1>
+<p class="sub">A tiny surprise for a brand new chapter...</p>
 
 <div class="card">
  <div class="photo">📸</div>
- <div class="caption">A little memory, a little smile ✨</div>
+ <div class="caption">A moment worth keeping ♡</div>
 </div>
 
-<button onclick="showSecret()">Open Secret Polaroid 💌</button>
-<div id="secret" class="reveal hidden">
- <h3>One little secret...</h3>
- <p>Some ordinary moments become special just because of the person in them. 🌷</p>
+<button onclick="reveal('secret')">Open this little memory 💌</button>
+
+<div id="secret" class="box hidden">
+ <h3>Something I want you to know...</h3>
+ <p>You make ordinary days feel a little more special.
+ Thank you for being a beautiful part of my story. 🌷</p>
+ <div>♡ 2026 → 2027 ♡</div>
 </div>
 
-<h2>Make a wish...</h2>
-<div class="star" onclick="showWish()">⭐</div>
-<p>Tap the star at 11:11 ✨</p>
-<div id="wish" class="reveal hidden">
- <h3>11:11 🎀</h3>
- <p>May 2027 bring us new memories, endless smiles and beautiful beginnings!</p>
+<div style="margin-top:65px">
+ <div style="font-size:12px;letter-spacing:4px">A LITTLE WISH</div>
+ <h2>Make a wish at 11:11</h2>
+ <p class="sub">Tap the glowing star to unlock your wish.</p>
+ <div class="star" onclick="wish()">⭐</div>
 </div>
+
+<div id="wishbox" class="box hidden">
+ <h2>11:11 ✨</h2>
+ <p>May this new year bring us beautiful memories,
+ more laughter, little adventures and countless reasons to smile.</p>
+ <div style="font-size:25px">🌙 💗 🌷</div>
+</div>
+
+<div style="margin-top:65px">
+ <h2>One last little thing...</h2>
+ <button onclick="finale()">Reveal the magic ✨</button>
+ <div id="final" class="box hidden">
+  <h2>Here's to 2027! 🎆</h2>
+  <p>A new chapter, new memories and a thousand little smiles.</p>
+  <h1>11:11 🎀</h1>
+  <p>With lots of good wishes ♡</p>
+ </div>
+</div>
+
+<footer>Made with little stars and lots of care ✨</footer>
 
 <script>
-function showSecret(){
- document.getElementById('secret').classList.remove('hidden');
+function reveal(id){
+ document.getElementById(id).classList.remove('hidden');
 }
-function showWish(){
- document.getElementById('wish').classList.remove('hidden');
+function wish(){
+ reveal('wishbox');
+ stars();
+}
+function finale(){
+ reveal('final');
+ stars();
+}
+function stars(){
+ for(let i=0;i<28;i++){
+  let s=document.createElement('div');
+  s.className='spark';
+  s.textContent=['✨','💗','⭐','🌸'][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+'vw';
+  s.style.bottom='-20px';
+  s.style.animationDelay=Math.random()*.8+'s';
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3500);
+ }
 }
 </script>
 </body>
